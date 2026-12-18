@@ -8,8 +8,7 @@ export const HOME_SECTIONS = [
   { key: 'hiphop', title: 'Hip Hop', query: 'eminem' },
 ]
 
-// Quanti brani mostrare per ogni sezione della Home (una riga di card)
-// 12 brani per sezione, il carosello li fa scorrere
+// quanti brani mostrare per ogni sezione della Home: 12, il carosello li fa scorrere
 const SECTION_SIZE = 12
 
 // status: 'idle' (mai caricato) | 'loading' | 'succeeded' | 'failed'

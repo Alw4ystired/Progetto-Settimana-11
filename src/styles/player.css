@@ -1,0 +1,200 @@
+/* Player */
+/* Barra del player in basso */
+
+/* ===== Player, play sulle card, riga dei recenti, pagina artista ===== */
+
+/* Player: bordo e sfondo, poi tre colonne (brano, controlli, volume);
+   minmax(0, …) lascia che i testi lunghi si accorcino con i puntini */
+.app-player {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  border-top: 1px solid var(--border);
+  background-color: var(--sidebar);
+}
+
+.player-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.player-cover {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.player-song-info {
+  min-width: 0;
+}
+
+.player-title,
+.player-artist,
+.player-empty {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.player-artist,
+.player-empty {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  justify-self: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.player-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.player-button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.player-button:disabled {
+  opacity: 0.4;
+}
+
+.player-button.is-active {
+  color: var(--accent);
+}
+
+/* il pulsante "ripeti" ospita il piccolo "1" della modalità "un brano" */
+.player-repeat {
+  position: relative;
+}
+
+.player-repeat-one {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Il pulsante play: cerchio bianco con icona nera, simile a Spotify */
+.player-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--text);
+  color: #000;
+  font-size: 1.1rem;
+}
+
+.player-play:hover:not(:disabled) {
+  color: #000;
+  transform: scale(1.06);
+}
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* tabular-nums: tutte le cifre larghe uguali, così i tempi non "ballano" */
+.player-time {
+  min-width: 36px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.progress-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #4d4d4d;
+  cursor: pointer;
+}
+
+/* Area cliccabile più alta della barra: più facile da prendere col mouse */
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--text);
+}
+
+.progress-bar:hover .progress-bar-fill {
+  background-color: var(--accent);
+}
+
+.progress-bar:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* accent-color colora il cursore e la parte piena dello slider nativo */
+.volume-slider {
+  width: 100px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Sotto i 768px il volume sparisce: restano brano e controlli */
+@media (max-width: 767.98px) {
+  .app-player {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .player-volume {
+    display: none;
+  }
+}

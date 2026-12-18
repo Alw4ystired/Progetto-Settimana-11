@@ -12,14 +12,13 @@ import {
 import { formatTime } from '../utils/formatTime.js'
 import { playQueue } from '../store/playerSlice.js'
 
-// "Riproduci tutti" arriva nella tappa 3, insieme al player
 function Favorites() {
   const dispatch = useDispatch()
   const songs = useSelector(selectLikedItems)
   const count = useSelector(selectLikedCount)
   const totalDuration = useSelector(selectLikedTotalDuration)
 
-  // Chiede conferma prima di cancellare tutto: un clic sbagliato costerebbe caro
+  // Chiede conferma prima di cancellare tutto
   const handleClear = () => {
     if (window.confirm('Vuoi togliere tutti i brani dai preferiti?')) {
       dispatch(clearLiked())

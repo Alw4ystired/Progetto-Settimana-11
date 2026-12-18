@@ -16,6 +16,7 @@ import {
   togglePlay,
   setPlaying,
   toggleRepeat,
+  toggleShuffle,
   setVolume,
   selectPlayer,
   selectCurrentSong,
@@ -27,9 +28,22 @@ const RESTART_THRESHOLD = 3
 // Secondi di salto con le frecce sulla barra di avanzamento
 const SEEK_STEP = 5
 
+// testo del pulsante "ripeti" per ogni modalità (etichetta per i lettori di schermo e tooltip)
+const REPEAT_LABELS = {
+  off: 'Ripeti: disattivato',
+  all: 'Ripeti: tutta la coda',
+  one: 'Ripeti: questo brano',
+}
+
+// Sceglie un indice a caso diverso da quello del brano corrente, con 5 brani e il brano 2 in corso: sceglie tra 0, 1, 3, 4
+const randomIndexExcept = (length, current) => {
+  const random = Math.floor(Math.random() * (length - 1)) // da 0 a length - 2
+  return random >= current ? random + 1 : random // salta l'indice corrente
+}
+
 function Player() {
   const dispatch = useDispatch()
-  const { queue, index, isPlaying, repeat, volume } = useSelector(selectPlayer)
+  const { queue, index, isPlaying, repeat, shuffle, volume } = useSelector(selectPlayer)
   const currentSong = useSelector(selectCurrentSong)
 
   // useRef dà accesso diretto all'elemento <audio> del DOM:
@@ -43,13 +57,24 @@ function Player() {
 
   const hasSong = currentSong !== null
   const hasPrevious = index > 0
-  const hasNext = index < queue.length - 1
+  // "ripeti" non è più true/false ma 'off' | 'all' | 'one'
+  const repeatOne = repeat === 'one'
+  const repeatAll = repeat === 'all'
+  // Con shuffle attivo, "successivo" sceglie un brano a caso diverso da quello corrente
+  // con "ripeti tutta la coda" dopo l'ultimo brano si ricomincia, quindi "successivo" c'è sempre
+  const hasNext = shuffle ? queue.length > 1 : index < queue.length - 1 || repeatAll
 
-  // Precedente, Successivo e fine brano passano da playQueue con un altro indice:
-  // così anche recentSlice registra ogni brano che parte
+  // Precedente, Successivo e fine brano passano da playQueue con un altro indice, così anche recentSlice registra ogni brano che parte
   const playAt = (newIndex) => dispatch(playQueue({ songs: queue, index: newIndex }))
 
-  // 1) Brano nuovo: si cambia la sorgente dell'audio
+  // va al brano dopo, a caso se lo shuffle è attivo
+  // dopo l'ultimo brano si torna al primo (si arriva qui solo se "ripeti tutta la coda" è attivo)
+  const playNext = () => {
+    if (shuffle) return playAt(randomIndexExcept(queue.length, index))
+    playAt(index + 1 < queue.length ? index + 1 : 0)
+  }
+
+  // useEffect 1 Brano nuovo: si cambia la sorgente dell'audio
   useEffect(() => {
     const audio = audioRef.current
     if (!currentSong) return
@@ -67,7 +92,7 @@ function Player() {
     audio.src = currentSong.preview
   }, [currentSong, index, queue, dispatch])
 
-  // 2) Play/pausa: segue isPlaying dello store (gira dopo l'effetto 1,
+  // useEffect 2 Play/pausa: segue isPlaying dello store (gira dopo l'useEffect 1,
   //    quindi con un brano nuovo la sorgente è già quella giusta)
   useEffect(() => {
     const audio = audioRef.current
@@ -87,15 +112,16 @@ function Player() {
     }
   }, [isPlaying, currentSong, dispatch])
 
-  // 3) Volume e ripeti: si copiano dallo store all'elemento audio
+  // useEffect 3 Volume e ripeti: si copiano dallo store all'elemento audio
   useEffect(() => {
     audioRef.current.volume = volume
   }, [volume])
 
   useEffect(() => {
     // Con loop attivo, a fine brano l'audio ricomincia da solo
-    audioRef.current.loop = repeat
-  }, [repeat])
+    // loop solo con "ripeti questo brano", con "tutta la coda" e un brano solo la coda è lui, quindi ricomincia da sé
+    audioRef.current.loop = repeatOne || (repeatAll && queue.length === 1)
+  }, [repeatOne, repeatAll, queue.length])
 
   // ===== Eventi del DOM sull'elemento <audio> =====
   // loadstart parte appena cambia la sorgente: tempo e durata ripartono da zero
@@ -109,7 +135,7 @@ function Player() {
   // Passaggio automatico al brano dopo (con "ripeti" attivo questo evento non arriva)
   const handleEnded = () => {
     if (hasNext) {
-      playAt(index + 1)
+      playNext()
     } else {
       dispatch(setPlaying(false))
     }
@@ -127,7 +153,7 @@ function Player() {
   }
 
   const handleNext = () => {
-    if (hasNext) playAt(index + 1)
+    if (hasNext) playNext()
   }
 
   // Sposta l'audio al secondo indicato, senza uscire dai limiti del brano
@@ -189,8 +215,14 @@ function Player() {
       {/* Centro: controlli e barra di avanzamento */}
       <div className="player-center">
         <div className="player-controls">
-          {/* Il pulsante c'è già, l'effetto sarà scritto con gli extra */}
-          <button type="button" className="player-button" disabled aria-label="Riproduzione casuale">
+          {/* Pulsante shuffle */}
+          <button
+            type="button"
+            className={`player-button ${shuffle ? 'is-active' : ''}`}
+            onClick={() => dispatch(toggleShuffle())}
+            aria-pressed={shuffle}
+            aria-label="Riproduzione casuale"
+          >
             <IoShuffle aria-hidden="true" />
           </button>
           <button
@@ -220,14 +252,21 @@ function Player() {
           >
             <IoPlaySkipForward aria-hidden="true" />
           </button>
+          {/* 3 modalità; con "un brano" compare un piccolo "1" sull'icona */}
           <button
             type="button"
-            className={`player-button ${repeat ? 'is-active' : ''}`}
+            className={`player-button player-repeat ${repeat !== 'off' ? 'is-active' : ''}`}
             onClick={() => dispatch(toggleRepeat())}
-            aria-pressed={repeat}
-            aria-label="Ripeti il brano"
+            aria-pressed={repeat !== 'off'}
+            aria-label={REPEAT_LABELS[repeat]}
+            title={REPEAT_LABELS[repeat]}
           >
             <IoRepeat aria-hidden="true" />
+            {repeatOne && (
+              <span className="player-repeat-one" aria-hidden="true">
+                1
+              </span>
+            )}
           </button>
         </div>
 

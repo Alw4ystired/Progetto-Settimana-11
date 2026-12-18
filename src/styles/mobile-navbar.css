@@ -1,0 +1,45 @@
+/* Barra mobile */
+/* La barra in alto che sostituisce la sidebar sotto i 992px */
+
+/* ===== Barra mobile (sotto i 992px, al posto della sidebar) ===== */
+.mobile-navbar {
+  background-color: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-navbar-inner {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mobile-navbar .nav-link {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mobile-navbar .nav-link:hover,
+.mobile-navbar .nav-link.active {
+  color: var(--text);
+}
+
+/* La ricerca occupa lo spazio rimasto; su telefono va a capo sotto i link */
+.mobile-navbar-search {
+  flex: 1 1 220px;
+  max-width: 480px;
+}
+
+/* Sotto lg la griglia passa a una colonna: barra, contenuto, player */
+@media (max-width: 991.98px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr var(--player-height);
+  }
+
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+}

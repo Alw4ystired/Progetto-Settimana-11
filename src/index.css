@@ -1,19 +1,25 @@
 /* ===== Variabili: tutti i colori e le misure in un posto solo ===== */
 :root {
-  --bg: #121212;
-  --bg-elevated: #181818;
-  --bg-hover: #282828;
-  --sidebar: #000000;
-  --accent: #1db954;
-  --accent-hover: #1ed760;
+  /* grigi neutri sostituiti da toni indaco scuro */
+  --bg: #0f1117;
+  --bg-elevated: #171a24;
+  --bg-hover: #242938;
+  --sidebar: #0a0c12;
+  /* verde Spotify spostato verso lo smeraldo/menta */
+  --accent: #1fd18c;
+  --accent-hover: #3ee6a3;
   --text: #ffffff;
-  --text-muted: #b3b3b3;
-  --border: #282828;
+  --text-muted: #a3a9bd;
+  --border: #242938;
+
+  /* colore in alto nello sfondo delle pagine (sfuma verso --bg) */
+  --bg-glow: #2b3050;
 
   /* Il verde "success" di Bootstrap diventa il verde di Spotify
      (lo usano Badge, Spinner e le classi text-/bg-success) */
-  --bs-success: #1db954;
-  --bs-success-rgb: 29, 185, 84;
+  /* stessi valori del nuovo --accent, anche in formato RGB */
+  --bs-success: #1fd18c;
+  --bs-success-rgb: 31, 209, 140;
 
   --sidebar-width: 240px;
   --player-height: 88px;
@@ -55,7 +61,8 @@ a {
 /* Solo il contenuto scorre: sidebar e player restano fermi */
 .app-main {
   overflow-y: auto;
-  background: linear-gradient(180deg, #222222 0, var(--bg) 320px);
+  /* Al posto del grigio #222222 il colore viene dalla variabile --bg-glow */
+  background: linear-gradient(180deg, var(--bg-glow) 0, var(--bg) 360px);
 }
 
 /* ===== Sidebar ===== */
@@ -80,6 +87,8 @@ a {
 
 .sidebar-logo svg {
   font-size: 2.25rem;
+  /*  L'icona del logo prende il colore dell'accento */
+  color: var(--accent);
 }
 
 .sidebar-nav {
@@ -119,8 +128,82 @@ a {
   box-shadow: none;
 }
 
+/* Sidebar: registrazione, accesso e link legali (solo grafica) */
+
+.sidebar-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.sidebar-signup,
+.sidebar-login {
+  padding: 10px 16px;
+  border-radius: 500px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Pieno: colore del testo come sfondo e colore dello sfondo come testo, così funziona in entrambi i temi */
+.sidebar-signup {
+  border: 1px solid var(--text);
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+/* Al passaggio del mouse prende il verde dell'app, come i pulsanti "success" */
+.sidebar-signup:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #000;
+}
+
+/* Solo contorno */
+.sidebar-login {
+  border: 1px solid var(--text-muted);
+  background: none;
+  color: var(--text);
+}
+
+.sidebar-login:hover {
+  border-color: var(--text);
+  background-color: var(--bg-hover);
+}
+
+.sidebar-signup:focus-visible,
+.sidebar-login:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sidebar-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.sidebar-legal-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transition: color 0.2s;
+}
+
+.sidebar-legal-link:hover,
+.sidebar-legal-link:focus-visible {
+  color: var(--text);
+}
+
 /* ===== Pagine ===== */
 .page {
+  margin: 0 auto;
   max-width: 1400px;
   padding: 32px 32px 48px;
 }
@@ -136,7 +219,7 @@ a {
   color: var(--text-muted);
 }
 
-.home-section + .home-section {
+.home-section+.home-section {
   margin-top: 40px;
 }
 

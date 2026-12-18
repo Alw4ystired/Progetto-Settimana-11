@@ -1,0 +1,114 @@
+/* Card e caroselli */
+/* Pulsante play sulle card, link di artista e album, caroselli della Home */
+
+/* ===== Pulsante play sulla copertina delle card ===== */
+.song-card-cover-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.song-card-cover-wrap .song-card-cover {
+  margin-bottom: 0;
+}
+
+/* Nascosto finché il mouse non passa sulla card, simile a Spotify */
+.song-card-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #000;
+  font-size: 1rem;
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.song-card:hover .song-card-play,
+.song-card-play:focus-visible,
+.song-card-play.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.song-card-play:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Su telefoni e tablet non c'è hover, il pulsante si vede sempre */
+@media (hover: none) {
+  .song-card-play {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Il brano in riproduzione ha il titolo verde */
+.song-card.is-current .song-card-title {
+  color: var(--accent);
+}
+
+/* display: block serve perché i puntini funzionino anche sul link */
+.song-card-link {
+  display: block;
+}
+
+.song-card-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* L'album nella card è un link: come l'artista, si sottolinea al passaggio del mouse */
+.song-card-album.song-card-link {
+  font-size: 0.8rem;
+}
+
+/* Caroselli della Home */
+
+/* Il padding laterale lascia lo spazio alle frecce, che stanno ai due lati delle card */
+.song-carousel {
+  padding: 0 56px;
+}
+
+/* Frecce: cerchi scuri come i pulsanti di Spotify, al posto dello sfondo trasparente di Bootstrap */
+.song-carousel .carousel-control-prev,
+.song-carousel .carousel-control-next {
+  width: 40px;
+  opacity: 1;
+}
+
+.song-carousel .carousel-control-prev-icon,
+.song-carousel .carousel-control-next-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-hover);
+  background-size: 50% 50%;
+  /* la freccia dentro il cerchio è più piccola del cerchio */
+  transition: background-color 0.2s;
+}
+
+.song-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+.song-carousel .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: #3e3e3e;
+}
+
+/* Sotto i 768px niente frecce e niente padding: si scorre con lo swipe */
+@media (max-width: 767.98px) {
+  .song-carousel {
+    padding: 0;
+  }
+
+  .song-carousel .carousel-control-prev,
+  .song-carousel .carousel-control-next {
+    display: none;
+  }
+}

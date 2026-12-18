@@ -5,6 +5,9 @@ import SearchResults from './pages/SearchResults.jsx'
 import Favorites from './pages/Favorites.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Artist from './pages/Artist.jsx'
+import Album from './pages/Album.jsx'
+import Playlists from './pages/Playlists.jsx'
+import Playlist from './pages/Playlist.jsx'
 
 function App() {
   return (
@@ -17,6 +20,11 @@ function App() {
         <Route path="/preferiti" element={<Favorites />} />
         {/* ":nome" è un parametro: la pagina lo legge con useParams */}
         <Route path="/artista/:nome" element={<Artist />} />
+        {/* Pagina album */}
+        <Route path="/album/:id" element={<Album />} />
+        {/* elenco delle playlist e pagina di una playlist */}
+        <Route path="/playlist" element={<Playlists />} />
+        <Route path="/playlist/:id" element={<Playlist />} />
         {/* "*" corrisponde a tutto ciò che non è nelle rotte sopra.
             Sta dentro il Layout, così sidebar e player restano visibili */}
         <Route path="*" element={<NotFound />} />

@@ -1,4 +1,5 @@
 import HeartButton from './HeartButton.jsx'
+import AddToPlaylist from './AddToPlaylist.jsx'
 import { Link } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import { FaPlay, FaPause } from 'react-icons/fa'
@@ -54,12 +55,20 @@ function SongCard({ song, onPlay }) {
           >
             {song.artist.name}
           </Link>
-          <p className="song-card-text song-card-album" title={song.album.title}>
+          <Link
+            to={`/album/${song.album.id}`}
+            className="song-card-text song-card-album song-card-link"
+            title={song.album.title}
+          >
             {song.album.title}
-          </p>
+          </Link>
         </div>
 
-        <HeartButton song={song} />
+        {/* cuore e "+" stanno insieme in un contenitore */}
+        <div className="song-card-actions">
+          <HeartButton song={song} />
+          <AddToPlaylist song={song} />
+        </div>
       </div>
     </article>
   )

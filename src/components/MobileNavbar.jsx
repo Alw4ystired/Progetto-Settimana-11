@@ -5,6 +5,7 @@ import SearchForm from './SearchForm.jsx'
 import LikedBadge from './LikedBadge.jsx'
 import { NAV_ITEMS } from './navItems.js'
 import { selectSearch } from '../store/songsSlice.js'
+import ThemeToggle from './ThemeToggle.jsx'
 
 // Barra in alto che sostituisce la sidebar sugli schermi piccoli
 function MobileNavbar() {
@@ -34,6 +35,7 @@ function MobileNavbar() {
         </Nav>
 
         <SearchForm className="mobile-navbar-search" />
+        <ThemeToggle />
       </Container>
     </Navbar>
   )

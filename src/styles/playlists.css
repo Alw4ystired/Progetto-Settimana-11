@@ -1,0 +1,133 @@
+/* Playlist personali (elenco, pagina, menu "aggiungi a playlist") */
+
+/* ===== Pulsanti accanto al cuore ===== */
+.song-card-actions,
+.track-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Il "+" usa lo stile del cuore, solo un po' più grande */
+.playlist-add-button {
+  font-size: 1.5rem;
+}
+
+/* ===== Modulo "nuova playlist" ===== */
+.playlist-form {
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+
+.playlist-form .form-control {
+  background-color: var(--bg-hover);
+  border-color: var(--bg-hover);
+  color: var(--text);
+}
+
+.playlist-form .form-control:focus {
+  border-color: var(--text-muted);
+  box-shadow: none;
+}
+
+/* ===== Card di una playlist ===== */
+.playlist-card {
+  display: block;
+  padding: 12px;
+  border-radius: var(--radius);
+  background-color: var(--bg-elevated);
+  transition: background-color 0.2s;
+}
+
+.playlist-card:hover {
+  background-color: var(--bg-hover);
+}
+
+.playlist-card-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* Senza brani non c'è una copertina: un riquadro con l'icona */
+.playlist-card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-hover);
+  color: var(--text-muted);
+  font-size: 3rem;
+}
+
+.playlist-card-name,
+.playlist-card-meta {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.playlist-card-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.playlist-card-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ===== Menu "aggiungi a una playlist" ===== */
+/* Il menu sta fuori dalla pagina, quindi i colori si dicono qui: sono le variabili di Bootstrap per il popover */
+.playlist-popover {
+  --bs-popover-bg: var(--bg-elevated);
+  --bs-popover-border-color: var(--border);
+  --bs-popover-header-bg: var(--bg-elevated);
+  --bs-popover-header-color: var(--text);
+  --bs-popover-body-color: var(--text);
+  min-width: 220px;
+}
+
+.playlist-popover-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.playlist-choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.playlist-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.playlist-choice:hover {
+  background-color: var(--bg-hover);
+}
+
+.playlist-choice.is-in {
+  color: var(--accent);
+}
+
+.playlist-choice-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

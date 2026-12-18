@@ -27,6 +27,26 @@ function Sidebar() {
       </nav>
 
       <SearchForm />
+
+      <div className="sidebar-auth">
+        <button type="button" className="sidebar-signup">
+          Registrati
+        </button>
+        <button type="button" className="sidebar-login">
+          Accedi
+        </button>
+
+        {/* sono <button> e non <a> perché non hanno una destinazione */}
+        <nav className="sidebar-legal" aria-label="Informazioni legali">
+          <button type="button" className="sidebar-legal-link">
+            Cookie Policy
+          </button>
+          <span aria-hidden="true">|</span>
+          <button type="button" className="sidebar-legal-link">
+            Privacy
+          </button>
+        </nav>
+      </div>
     </aside>
   )
 }

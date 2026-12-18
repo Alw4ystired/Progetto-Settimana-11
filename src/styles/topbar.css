@@ -1,0 +1,39 @@
+/* Navbar in alto con i link e il pulsante del tema */
+
+/* Lo sfondo è il colore di fondo un po' trasparente + sfocatura, così funziona
+  anche nel tema chiaro senza regole in più (usa la variabile --bg). */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.topbar-nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-around;
+  margin-right: 24px;
+}
+
+.topbar-link {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.topbar-link:hover,
+.topbar-link:focus-visible {
+  color: var(--text);
+}

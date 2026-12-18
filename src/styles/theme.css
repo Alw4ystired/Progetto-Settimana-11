@@ -1,0 +1,85 @@
+/* Tema  */
+/* Pulsante del tema e tema chiaro. Va importato per ULTIMO: le sue regole vincono per ordine */
+
+/* ===== Pulsante del tema ===== */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--bg-hover);
+  color: var(--text);
+  font-size: 1.1rem;
+  transition: background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--border);
+}
+
+/* ===== Tema chiaro: si cambiano solo le variabili e i colori scritti a mano ===== */
+:root[data-theme='light'] {
+  /* grigi con un leggero tono indaco */
+  --bg: #f8f9fc;
+  --bg-elevated: #eef0f6;
+  --bg-hover: #e1e4ee;
+  --sidebar: #eceef5;
+  --text: #14161f;
+  --text-muted: #5d6275;
+  --border: #d9dce8;
+  /* verde più scuro nel chiaro, altrimenti si legge male */
+  --accent: #0e9f68;
+  --accent-hover: #0b8657;
+  --bg-glow: #dde2f3;
+}
+
+/* Barra di avanzamento: il fondo scuro #4d4d4d su sfondo chiaro non si vedrebbe */
+:root[data-theme='light'] .progress-bar {
+  background-color: #cfcfcf;
+}
+
+/* Il pulsante play del player è un cerchio con il colore del testo: l'icona va col colore dello sfondo */
+:root[data-theme='light'] .player-play,
+:root[data-theme='light'] .player-play:hover:not(:disabled) {
+  color: #fff;
+}
+
+/* Verde più scuro per il titolo del brano in riproduzione: sul chiaro quello normale si legge poco */
+:root[data-theme='light'] .song-card.is-current .song-card-title {
+  color: #0b8657;
+}
+
+/* Il pulsante "Svuota" è outline-light, bianco: sul chiaro sparirebbe */
+:root[data-theme='light'] .btn-outline-light {
+  --bs-btn-color: var(--text);
+  --bs-btn-border-color: var(--text);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-hover-bg: var(--text);
+  --bs-btn-hover-border-color: var(--text);
+  /* stato disabilitato (es. il GO della ricerca con meno di 3 caratteri) */
+  --bs-btn-disabled-color: #6b6b6b;
+  --bs-btn-disabled-border-color: #6b6b6b;
+  --bs-btn-disabled-bg: transparent;
+  /* Bootstrap di base schiarisce il disabilitato con opacity .65, qui lo tolgo o il bottone GO in light mode non si vede bene */
+  --bs-btn-disabled-opacity: 1;
+}
+
+/* Cerchio scuro con la freccia bianca di Bootstrap, ben visibile sul chiaro.
+   Prima c'era filter: invert(1), che invertiva anche il cerchio e rendeva nera la freccia sul nero */
+:root[data-theme='light'] .song-carousel .carousel-control-prev-icon,
+:root[data-theme='light'] .song-carousel .carousel-control-next-icon {
+  filter: none;
+  background-color: #1f1f1f;
+  /* Ombra leggera, così il cerchio si stacca dallo sfondo grigio chiaro */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme='light'] .song-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+:root[data-theme='light'] .song-carousel .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: #4a4a4a;
+}

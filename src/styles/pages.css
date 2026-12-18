@@ -1,0 +1,201 @@
+/* Pagina artista, pagina album e lista di brani */
+
+/* ===== Pagina Artista ===== */
+.artist-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.artist-header .page-title {
+  margin-bottom: 0;
+}
+
+.artist-picture {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.artist-label {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Sotto i 768px la foto dell'artista diventa più piccola */
+@media (max-width: 767.98px) {
+  .artist-picture {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* ===== Pagina album ===== */
+.album-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.album-header .page-title {
+  margin-bottom: 8px;
+}
+
+.album-cover {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.album-meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.album-meta-artist {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.album-meta-artist:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+  .album-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .album-cover {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ===== Lista di brani (pagina album) ===== */
+.track-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 4 colonne: posizione, titolo e artista, azioni (cuore, "+", cestino), durata. La colonna delle azioni è "auto" perché ora contiene più pulsanti */
+.track-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 56px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.track-row:not(.track-head):hover {
+  background-color: var(--bg-hover);
+}
+
+.track-head {
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.track-position {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.track-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Il pulsante play sta sopra il numero e compare al passaggio del mouse */
+.track-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  color: var(--text);
+  opacity: 0;
+}
+
+.track-row:hover .track-play,
+.track-play:focus-visible,
+.track-play.is-visible {
+  opacity: 1;
+}
+
+/* Quando si vede il pulsante, il numero sparisce (il numero viene subito dopo il pulsante) */
+.track-row:hover .track-number,
+.track-play:focus-visible+.track-number,
+.track-play.is-visible+.track-number {
+  visibility: hidden;
+}
+
+.track-info {
+  min-width: 0;
+}
+
+.track-title,
+.track-artist {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.track-title {
+  font-weight: 700;
+}
+
+.track-artist {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.track-artist:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.track-row.is-current .track-title {
+  color: var(--accent);
+}
+
+.track-duration {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Su telefoni e tablet non c'è il passaggio del mouse: il pulsante si vede sempre */
+@media (hover: none) {
+  .track-play {
+    opacity: 1;
+  }
+
+  .track-number {
+    visibility: hidden;
+  }
+}

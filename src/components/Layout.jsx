@@ -2,6 +2,7 @@ import { Outlet } from 'react-router'
 import Sidebar from './Sidebar.jsx'
 import MobileNavbar from './MobileNavbar.jsx'
 import Player from './Player.jsx'
+import TopBar from './TopBar.jsx'
 
 function Layout() {
   return (
@@ -11,6 +12,8 @@ function Layout() {
       <MobileNavbar />
 
       <main className="app-main">
+        {/* La navbar sta dentro main perché è sticky rispetto a questo contenitore che scorre */}
+        <TopBar />
         <Outlet />
       </main>
 
