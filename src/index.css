@@ -235,18 +235,3 @@ a {
   outline: 2px solid var(--text);
   border-radius: 4px;
 }
-
-/* ===== Player (segnaposto fino alla tappa 3) ===== */
-.app-player {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-top: 1px solid var(--border);
-  background-color: var(--sidebar);
-}
-
-.app-player-empty {
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}

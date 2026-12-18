@@ -121,3 +121,325 @@
     font-size: 2rem;
   }
 }
+
+/* ===== Player, play sulle card, riga dei recenti, pagina artista ===== */
+
+/* Player: bordo e sfondo, poi tre colonne (brano, controlli, volume);
+   minmax(0, …) lascia che i testi lunghi si accorcino con i puntini */
+.app-player {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  border-top: 1px solid var(--border);
+  background-color: var(--sidebar);
+}
+
+.player-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.player-cover {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.player-song-info {
+  min-width: 0;
+}
+
+.player-title,
+.player-artist,
+.player-empty {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.player-artist,
+.player-empty {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  justify-self: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.player-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.player-button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.player-button:disabled {
+  opacity: 0.4;
+}
+
+.player-button.is-active {
+  color: var(--accent);
+}
+
+/* Il pulsante play: cerchio bianco con icona nera, simile a Spotify */
+.player-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--text);
+  color: #000;
+  font-size: 1.1rem;
+}
+
+.player-play:hover:not(:disabled) {
+  color: #000;
+  transform: scale(1.06);
+}
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* tabular-nums: tutte le cifre larghe uguali, così i tempi non "ballano" */
+.player-time {
+  min-width: 36px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.progress-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #4d4d4d;
+  cursor: pointer;
+}
+
+/* Area cliccabile più alta della barra: più facile da prendere col mouse */
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--text);
+}
+
+.progress-bar:hover .progress-bar-fill {
+  background-color: var(--accent);
+}
+
+.progress-bar:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* accent-color colora il cursore e la parte piena dello slider nativo */
+.volume-slider {
+  width: 100px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ===== Pulsante play sulla copertina delle card ===== */
+.song-card-cover-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.song-card-cover-wrap .song-card-cover {
+  margin-bottom: 0;
+}
+
+/* Nascosto finché il mouse non passa sulla card, simile a Spotify */
+.song-card-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #000;
+  font-size: 1rem;
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.song-card:hover .song-card-play,
+.song-card-play:focus-visible,
+.song-card-play.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.song-card-play:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Su telefoni e tablet non c'è hover, il pulsante si vede sempre */
+@media (hover: none) {
+  .song-card-play {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Il brano in riproduzione ha il titolo verde */
+.song-card.is-current .song-card-title {
+  color: var(--accent);
+}
+
+/* display: block serve perché i puntini funzionino anche sul link */
+.song-card-link {
+  display: block;
+}
+
+.song-card-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ===== Pagina Artista ===== */
+.artist-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.artist-header .page-title {
+  margin-bottom: 0;
+}
+
+.artist-picture {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.artist-label {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Sotto i 768px il volume sparisce: restano brano e controlli */
+@media (max-width: 767.98px) {
+  .app-player {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .player-volume {
+    display: none;
+  }
+
+  .artist-picture {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+
+/* >>>>>>>>>> NUOVO: caroselli della Home <<<<<<<<<< */
+
+/* Il padding laterale lascia lo spazio alle frecce, che stanno ai due lati delle card */
+.song-carousel {
+  padding: 0 56px;
+}
+
+/* Frecce: cerchi scuri come i pulsanti di Spotify, al posto dello sfondo trasparente di Bootstrap */
+.song-carousel .carousel-control-prev,
+.song-carousel .carousel-control-next {
+  width: 40px;
+  opacity: 1;
+}
+
+.song-carousel .carousel-control-prev-icon,
+.song-carousel .carousel-control-next-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-hover);
+  background-size: 50% 50%; /* la freccia dentro il cerchio è più piccola del cerchio */
+  transition: background-color 0.2s;
+}
+
+.song-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+.song-carousel .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: #3e3e3e;
+}
+
+/* Sotto i 768px niente frecce e niente padding: si scorre con lo swipe */
+@media (max-width: 767.98px) {
+  .song-carousel {
+    padding: 0;
+  }
+
+  .song-carousel .carousel-control-prev,
+  .song-carousel .carousel-control-next {
+    display: none;
+  }
+}

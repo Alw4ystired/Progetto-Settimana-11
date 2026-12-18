@@ -14,4 +14,4 @@ export const formatTime = (totalSeconds) => {
         return `${hours}:${twoDigits(minutes)}:${twoDigits(seconds)}`
     }
     return `${minutes}:${twoDigits(seconds)}`
-}
+}  

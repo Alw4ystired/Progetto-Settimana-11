@@ -9,7 +9,8 @@ export const HOME_SECTIONS = [
 ]
 
 // Quanti brani mostrare per ogni sezione della Home (una riga di card)
-const SECTION_SIZE = 4
+// 12 brani per sezione, il carosello li fa scorrere
+const SECTION_SIZE = 12
 
 // status: 'idle' (mai caricato) | 'loading' | 'succeeded' | 'failed'
 const initialState = {
@@ -23,8 +24,7 @@ const initialState = {
 
 // Carica una sezione della Home.
 // "condition" legge lo stato aggiornato prima di partire: se la sezione è già
-// caricata o in caricamento non rifà la chiamata (tornando alla Home, o col
-// doppio useEffect di StrictMode in sviluppo).
+// caricata o in caricamento non rifà la chiamata (tornando alla Home, o col doppio useEffect di StrictMode in sviluppo).
 export const fetchSection = createAsyncThunk(
   'songs/fetchSection',
   async ({ query }, { signal }) => {

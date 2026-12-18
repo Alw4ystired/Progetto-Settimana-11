@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router'
 import Sidebar from './Sidebar.jsx'
 import MobileNavbar from './MobileNavbar.jsx'
+import Player from './Player.jsx'
 
 function Layout() {
   return (
@@ -13,10 +14,7 @@ function Layout() {
         <Outlet />
       </main>
 
-      {/* Il player vero devo ancora farlo, per ora la barra scalda il posto */}
-      <footer className="app-player">
-        <span className="app-player-empty">Nessun brano in riproduzione</span>
-      </footer>
+      <Player />
     </div>
   )
 }
