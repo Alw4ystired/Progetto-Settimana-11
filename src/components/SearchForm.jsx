@@ -4,7 +4,8 @@ import { Form, InputGroup, Button } from 'react-bootstrap'
 
 const MIN_LENGTH = 3
 
-function SearchForm() {
+// "className" permette a chi lo usa di aggiungere classi (es. nella barra mobile)
+function SearchForm({ className = '' }) {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
@@ -22,7 +23,7 @@ function SearchForm() {
   }
 
   return (
-    <Form onSubmit={handleSubmit} role="search" className="search-form">
+    <Form onSubmit={handleSubmit} role="search" className={`search-form ${className}`}>
       <InputGroup size="sm">
         <Form.Control
           type="search"

@@ -1,0 +1,123 @@
+/* ===== Pulsanti, badge, preferiti, ordinamento, 404 ===== */
+
+/* I pulsanti "success" di Bootstrap hanno i colori scritti nella classe:
+   si sovrascrivono le sue variabili con il verde di Spotify e testo nero */
+.btn-success {
+  --bs-btn-color: #000;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-disabled-color: #000;
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+/* Pulsanti a pillola */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-radius: 500px;
+  font-weight: 700;
+}
+
+.liked-badge {
+  margin-left: 4px;
+  color: #000;
+  font-size: 0.7rem;
+}
+
+.text-link {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.text-link:hover {
+  color: var(--accent);
+}
+
+.page-summary {
+  margin: -12px 0 16px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sort-group {
+  margin-bottom: 24px;
+}
+
+.not-found {
+  padding-top: 80px;
+  text-align: center;
+}
+
+.not-found .page-text {
+  max-width: 440px;
+  margin: 0 auto 24px;
+}
+
+.not-found-code {
+  margin: 0;
+  color: var(--accent);
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ===== Barra mobile (sotto i 992px, al posto della sidebar) ===== */
+.mobile-navbar {
+  background-color: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-navbar-inner {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mobile-navbar .nav-link {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mobile-navbar .nav-link:hover,
+.mobile-navbar .nav-link.active {
+  color: var(--text);
+}
+
+/* La ricerca occupa lo spazio rimasto; su telefono va a capo sotto i link */
+.mobile-navbar-search {
+  flex: 1 1 220px;
+  max-width: 480px;
+}
+
+/* Sotto lg la griglia passa a una colonna: barra, contenuto, player */
+@media (max-width: 991.98px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr var(--player-height);
+  }
+
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+}

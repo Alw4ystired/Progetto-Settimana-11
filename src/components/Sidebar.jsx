@@ -1,28 +1,29 @@
 import { Link, NavLink } from 'react-router'
-import { FaSpotify, FaHeart } from 'react-icons/fa'
-import { GoHomeFill } from 'react-icons/go'
+import { FaSpotify } from 'react-icons/fa'
 import SearchForm from './SearchForm.jsx'
+import LikedBadge from './LikedBadge.jsx'
+import { NAV_ITEMS } from './navItems.js'
 
 function Sidebar() {
   return (
-    <aside className="sidebar">
+    // "d-none d-lg-flex": nascosta sotto i 992px, flex da lg in su
+    <aside className="sidebar d-none d-lg-flex">
       {/* Logo e voce "Home" portano alla stessa rotta "/" */}
       <Link to="/" className="sidebar-logo">
         <FaSpotify aria-hidden="true" />
         <span>Spotify</span>
       </Link>
 
-      {/* NavLink aggiunge da solo la classe "active" alla pagina corrente.
-          "end" serve su "/": senza, Home risulterebbe attiva su ogni pagina */}
+      {/* NavLink aggiunge da solo la classe "active" alla pagina corrente */}
       <nav className="sidebar-nav" aria-label="Navigazione principale">
-        <NavLink to="/" end className="sidebar-link">
-          <GoHomeFill aria-hidden="true" />
-          <span>Home</span>
-        </NavLink>
-        <NavLink to="/preferiti" className="sidebar-link">
-          <FaHeart aria-hidden="true" />
-          <span>Preferiti</span>
-        </NavLink>
+        {/* icon: Icon rinomina la proprietà con la maiuscola: JSX tratta come componente solo un nome che inizia con la maiuscola */}
+        {NAV_ITEMS.map(({ to, label, icon: Icon, end, showLikedBadge }) => (
+          <NavLink key={to} to={to} end={end} className="sidebar-link">
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+            {showLikedBadge && <LikedBadge />}
+          </NavLink>
+        ))}
       </nav>
 
       <SearchForm />

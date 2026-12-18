@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router'
 // Il CSS di Bootstrap è importato prima del mio, così le regole del mio CSS vincono su quelle di Bootstrap
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.css'
+import './App.css'
 import App from './App.jsx'
 import { store } from './store/index.js'
 
