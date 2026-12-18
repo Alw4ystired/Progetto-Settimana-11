@@ -1,11 +1,21 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route } from 'react-router'
+import Layout from './components/Layout.jsx'
+import Home from './pages/Home.jsx'
+import SearchResults from './pages/SearchResults.jsx'
+import Favorites from './pages/Favorites.jsx'
 
 function App() {
- 
+  return (
+    <Routes>
+      {/* Rotta "contenitore" senza path: Layout resta sempre montato
+          e mostra la pagina della rotta figlia al posto di <Outlet /> */}
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/search" element={<SearchResults />} />
+        <Route path="/preferiti" element={<Favorites />} />
+      </Route>
+    </Routes>
+  )
 }
 
 export default App
